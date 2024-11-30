@@ -8,6 +8,8 @@ and **get_component(id)** with **get_i18n_component(id)**
 and **get_header()** with **get_i18n_header()**.
 *  You can change the default language on the I18N view.
 
+![i18n-page-management](https://github.com/user-attachments/assets/f7d4255c-76da-494b-a675-d58e04e06e12) 
+
 ## USAGE
 
 Go to the Pages tab and enter the two-letter language code of your default language and press Save.
@@ -30,6 +32,8 @@ You can also use the helper function find_i18n_url to create a link to another p
 To switch the language for the current session, add links like http://my.site/?setlang=de (German) to your template or home page. You can use the helper function return_i18n_setlang_url to switch the language, but stay on the same page:
 
 `<a href="<?php echo htmlspecialchars(return_i18n_setlang_url('de')); ?>">deutsch</a>`
+
+![i18n-parent](https://github.com/user-attachments/assets/4e58cbec-d45f-40d7-8ade-932a50afcef2)
 
 ## Canonical URLs
 

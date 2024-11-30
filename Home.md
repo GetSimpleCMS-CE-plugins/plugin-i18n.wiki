@@ -1,5 +1,7 @@
 Welcome to the plugin-i18n wiki!
 
+This plugin adds multilanguage support and hierarchical menus to your website.
+
 * [Internationalization (I18N)](https://github.com/GetSimpleCMS-CE-plugins/plugin-i18n/wiki/Internationalization-(I18N))
 * [Multi‐level Navigation](https://github.com/GetSimpleCMS-CE-plugins/plugin-i18n/wiki/Multi%E2%80%90level-Navigation)
 

@@ -47,9 +47,11 @@ If you fear that the parameter will negatively influence Google's score, you can
 
 And use rules like the following in your .htaccess:
 
-`...`
-`RewriteRule /?([A-Za-z0-9-]+):([a-z][a-z])/?$ index.php?id=&lang= [QSA,L]`
-`RewriteRule /?([A-Za-z0-9-]+)/?$ index.php?id= [QSA,L]`
+```
+...
+RewriteRule /?([A-Za-z0-9-]+):([a-z][a-z])/?$ index.php?id=&lang= [QSA,L]
+RewriteRule /?([A-Za-z0-9-]+)/?$ index.php?id= [QSA,L]
+```
 
 This way the the canonical URL will be generated as:
 
@@ -60,20 +62,21 @@ Or you can always include the language in the URL as described below.
 ## Set a default language other than the user's preference
 
 If you want to ignore the user's language and use another default language, e.g. with multiple domains for a single site, you can use a .htaccess like the following:
-
-`RewriteCond %{REQUEST_FILENAME} -f [OR]`
-`RewriteCond %{REQUEST_FILENAME} -d`
-`RewriteRule ^.+ - [L]`
-`RewriteCond %{HTTP_HOST} ^my.domain.de [NC]`
-`RewriteCond %{QUERY_STRING} !(^|&)(set)?lang=`
-`RewriteCond %{HTTP_COOKIE} !(^|;)\s*language=`
-`RewriteRule ^(.*)? ?lang=de [QSA,DPI]`
-`RewriteCond %{HTTP_HOST} ^my.domain.fr [NC]`
-`RewriteCond %{QUERY_STRING} !(^|&)(set)?lang=`
-`RewriteCond %{HTTP_COOKIE} !(^|;)\s*language=`
-`RewriteRule ^(.*)? ?lang=fr [QSA,DPI]`
-`RewriteRule /?([A-Za-z0-9_-]+)/?$ index.php?id= [QSA,L]`
-`RewriteRule ^ index.php [L]`
+```
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^.+ - [L]
+RewriteCond %{HTTP_HOST} ^my.domain.de [NC]
+RewriteCond %{QUERY_STRING} !(^|&)(set)?lang=
+RewriteCond %{HTTP_COOKIE} !(^|;)\s*language=
+RewriteRule ^(.*)? ?lang=de [QSA,DPI]
+RewriteCond %{HTTP_HOST} ^my.domain.fr [NC]
+RewriteCond %{QUERY_STRING} !(^|&)(set)?lang=
+RewriteCond %{HTTP_COOKIE} !(^|;)\s*language=
+RewriteRule ^(.*)? ?lang=fr [QSA,DPI]
+RewriteRule /?([A-Za-z0-9_-]+)/?$ index.php?id= [QSA,L]
+RewriteRule ^ index.php [L]
+```
 
 This sets german as the default language on my.domain.de, french on my.domain.fr and the user's preferred language on other domains (e.g. my.domain.com).
 Include the Language in the URL
@@ -85,16 +88,17 @@ If in spite of this you really want to include the language in the URL, you need
 `%language%/%parent%/%slug%/`
 
 Additionally you need to modify the rules in your root .htaccess file, e.g. (above permalink structure, english and german languages):
-
-`...`
-`RewriteRule ^/?$ en/ [R,L]   # optional`
-`RewriteCond %{REQUEST_FILENAME} !-f`
-`RewriteCond %{REQUEST_FILENAME} !-d`
-`RewriteRule ^(en|de)/(.*?/)?([A-Za-z0-9-]+)/?$ index.php?id=&lang= [QSA,L]`
-`RewriteRule ^(en|de)/?$ index.php?lang= [QSA,L]`
-`RewriteCond %{REQUEST_FILENAME} !-f`
-`RewriteCond %{REQUEST_FILENAME} !-d`
-`RewriteRule /?([A-Za-z0-9-]+)/?$ index.php?id= [QSA,L]`
+```
+...
+RewriteRule ^/?$ en/ [R,L]   # optional
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(en|de)/(.*?/)?([A-Za-z0-9-]+)/?$ index.php?id=&lang= [QSA,L]
+RewriteRule ^(en|de)/?$ index.php?lang= [QSA,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule /?([A-Za-z0-9-]+)/?$ index.php?id= [QSA,L]
+```
 
 The first rule is optional: if you omit it the best matching language according to the user's browser settings is chosen.
 
@@ -105,16 +109,17 @@ You can also use the placeholder %nondefaultlanguage% to only include the langua
 `%nondefaultlanguage%/%parent%/%slug%/`
 
 Your .htaccess file would look like this (not tested - english as default language plus german, french):
-
-`...`
-`RewriteRule ^/?$ en/ [R,L]   # optional`
-`RewriteCond %{REQUEST_FILENAME} !-f`
-`RewriteCond %{REQUEST_FILENAME} !-d`
-`RewriteRule ^(fr|de)/(.*?/)?([A-Zat-z0-9-]+)/?$ index.php?id=&lang= [QSA,L]`
-`RewriteRule ^(fr|de)/?$ index.php?lang= [QSA,L]`
-`RewriteCond %{REQUEST_FILENAME} !-f`
-`RewriteCond %{REQUEST_FILENAME} !-d`
-`RewriteRule ^(.*?/)?([A-Za-z0-9-]+)/?$ index.php?id=&lang=en [QSA,L]`
+```
+...
+RewriteRule ^/?$ en/ [R,L]   # optional
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(fr|de)/(.*?/)?([A-Zat-z0-9-]+)/?$ index.php?id=&lang= [QSA,L]
+RewriteRule ^(fr|de)/?$ index.php?lang= [QSA,L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*?/)?([A-Za-z0-9-]+)/?$ index.php?id=&lang=en [QSA,L]
+```
 
 ## Language dependent Content
 
@@ -135,10 +140,11 @@ If you want a non-technical user to edit the content in the WYSIWYG editor, inst
 ### Conditions:
 
 If you have only small texts that need not be changed by non-technical users, you can also directly add conditions to your template:
-
-`<?php if ($language == 'en') { ?>English text<?php } ?>`
-`<?php if ($language == 'de') { ?>Deutscher Text<?php } ?>`
-`<?php if ($language == 'es') { ?>...<?php } ?>`
+```
+<?php if ($language == 'en') { ?>English text<?php } ?>
+<?php if ($language == 'de') { ?>Deutscher Text<?php } ?>
+<?php if ($language == 'es') { ?>...<?php } ?>
+```
 
 ## Single Language
 

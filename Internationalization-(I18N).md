@@ -1,5 +1,3 @@
-# Internationalization (I18N)
-
 ## Installation
 
 Download the plugin from [https://github.com/GetSimpleCMS-CE-plugins/](https://github.com/GetSimpleCMS-CE-plugins/plugin-i18n/archive/refs/heads/main.zip), unzip it and copy it to the plugins directory of your GetSimple installation.

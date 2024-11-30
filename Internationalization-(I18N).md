@@ -33,8 +33,6 @@ To switch the language for the current session, add links like http://my.site/?s
 
 `<a href="<?php echo htmlspecialchars(return_i18n_setlang_url('de')); ?>">deutsch</a>`
 
-![i18n-parent](https://github.com/user-attachments/assets/4e58cbec-d45f-40d7-8ade-932a50afcef2)
-
 ## Canonical URLs
 
 By default I18N will use the same language independent URL for all languages and display the actual language based on the user's language settings.
